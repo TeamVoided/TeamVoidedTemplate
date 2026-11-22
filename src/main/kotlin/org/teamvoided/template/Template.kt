@@ -26,6 +26,6 @@ object Template {
 
     fun id(namespace: String, path: String): ResourceLocation = ResourceLocation.fromNamespaceAndPath(namespace, path)
     fun mc(path: String): ResourceLocation = ResourceLocation.withDefaultNamespace(path)
-    fun id(path: String) = id(MODID, path)
+    fun id(path: String): ResourceLocation = id(MODID, path)
 
 }
