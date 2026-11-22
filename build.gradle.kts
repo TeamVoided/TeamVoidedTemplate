@@ -132,7 +132,7 @@ tasks {
 
     sourceSets.forEach { set ->
         named<ProcessResources>(set.processResourcesTaskName) {
-            var expandProps = iridium.props.toMutableMap()
+            val expandProps = iridium.props.toMutableMap()
             iridium.appendLibsVersionProps(expandProps, projectDir.resolve("libs.versions.toml"))
             filesMatching(
                 listOf("pack.mcmeta", "fabric.mod.json", "META-INF/mods.toml", "META-INF/neoforge.mods.toml")
