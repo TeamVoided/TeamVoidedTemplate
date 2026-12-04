@@ -58,7 +58,7 @@ val uuid = iridium.fetchUUID(username) // Dev & vDev will always be null
 
 loom {
     splitEnvironmentSourceSets()
-    accessWidenerPath.set(File("src/main/resources/${iridium.modId}.classtweaker"))
+    accessWidenerPath.set(projectDir.resolve("src/main/resources/${iridium.modId}.classtweaker"))
 
     mods {
         register(iridium.modId) {
@@ -69,19 +69,19 @@ loom {
 
     runs {
         named("client") {
-            runDirectory = File("run")
+            runDirectory = projectDir.resolve("run")
             programArguments.addAll("--username", username)
             uuid?.let { programArguments.addAll("--uuid", it) }
         }
 
         create("randomClient") {
             client()
-            runDirectory = File("run")
+            runDirectory = projectDir.resolve("run")
         }
 
         create("TestWorld") {
             client()
-            runDirectory = File("run")
+            runDirectory = projectDir.resolve("run")
             programArguments.addAll("--quickPlaySingleplayer", "test", "--username", username)
             uuid?.let { programArguments.addAll("--uuid", it) }
         }
