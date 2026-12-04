@@ -43,7 +43,8 @@ dependencies {
     modImplementation(libs.fabric.api)
     modImplementation(libs.fabric.kotlin)
     modImplementation(libs.fzzy.config)
-//    modImplementation(libs.voidlib)
+    modImplementation(libs.voidlib)
+    include(libs.voidlib) // TODO remove when voidlib is published
     // Compatibility
     // Runtime
     modImplementation(libs.modmenu)
