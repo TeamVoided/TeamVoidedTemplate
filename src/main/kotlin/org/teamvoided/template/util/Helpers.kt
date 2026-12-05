@@ -5,7 +5,6 @@ package org.teamvoided.template.util
 import net.minecraft.core.Holder
 import net.minecraft.core.Registry
 import org.teamvoided.template.Template.MODID
-import org.teamvoided.voidlib.util.isDev
 import org.teamvoided.voidlib.util.listElements
 
 fun <T : Any> isModHolder(holder: Holder<T>) = holder.`is` { it.location().namespace == MODID }
@@ -20,9 +19,8 @@ fun <T : Any> getModEntries(registry: Registry<T>): List<T> = registry.listEleme
     .map(Holder<T>::value)
     .toList()
 
-var x = isDev()
 /*
-// User Voidlib
+// Use Voidlib
 fun isDev() = FabricLoader.getInstance().isDevelopmentEnvironment
 
 fun <V : Any, T : V> Registry<V>.register(id: ResourceLocation, entry: T): T = Registry.register(this, id, entry)
