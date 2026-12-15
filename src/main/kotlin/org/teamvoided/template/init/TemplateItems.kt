@@ -6,7 +6,7 @@ import net.minecraft.world.item.Item.Properties
 import net.minecraft.world.item.Rarity
 import org.teamvoided.template.Template.id
 import org.teamvoided.template.util.getModEntries
-import org.teamvoided.template.util.register
+import org.teamvoided.voidlib.util.register
 
 object TemplateItems {
 

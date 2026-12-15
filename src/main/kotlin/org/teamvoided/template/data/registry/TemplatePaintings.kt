@@ -2,7 +2,7 @@ package org.teamvoided.template.data.registry
 
 import net.minecraft.core.registries.Registries
 import org.teamvoided.template.Template
-import org.teamvoided.template.util.key
+import org.teamvoided.voidlib.util.key
 
 object TemplatePaintings {
 

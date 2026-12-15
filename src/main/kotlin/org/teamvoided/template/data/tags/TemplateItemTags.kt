@@ -2,7 +2,7 @@ package org.teamvoided.template.data.tags
 
 import net.minecraft.core.registries.Registries
 import org.teamvoided.template.Template.id
-import org.teamvoided.template.util.tag
+import org.teamvoided.voidlib.util.tag
 
 object TemplateItemTags {
 

@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties.ofFullCopy
 import org.teamvoided.template.Template.id
 import org.teamvoided.template.util.getModEntries
-import org.teamvoided.template.util.register
+import org.teamvoided.voidlib.util.register
 
 object TemplateBlocks {
 
