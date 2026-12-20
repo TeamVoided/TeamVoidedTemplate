@@ -4,9 +4,7 @@ import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider
-import net.minecraft.core.Holder
 import net.minecraft.core.HolderLookup
-import net.minecraft.core.HolderLookup.RegistryLookup
 import net.minecraft.core.RegistrySetBuilder
 import net.minecraft.core.registries.Registries
 import org.teamvoided.template.Template
@@ -41,8 +39,9 @@ object TemplateData : DataGeneratorEntrypoint {
         gen.add(Registries.PAINTING_VARIANT, ModPaintings::bootstrap)
     }
 
-    class ModRegistryProvider(o: FabricDataOutput, p: CompletableFuture<HolderLookup.Provider>) :
-        FabricDynamicRegistryProvider(o, p) {
+    class ModRegistryProvider(
+        o: FabricDataOutput, p: CompletableFuture<HolderLookup.Provider>,
+    ) : FabricDynamicRegistryProvider(o, p) {
 
         override fun getName(): String = "Registry Gen"
 
@@ -50,9 +49,9 @@ object TemplateData : DataGeneratorEntrypoint {
             entries.addAll(provider.lookupOrThrow(Registries.PAINTING_VARIANT))
         }
 
-        fun <T : Any> Entries.addEverything(registry: RegistryLookup<T>): MutableList<Holder<T>> {
+        /*fun <T : Any> Entries.addEverything(registry: RegistryLookup<T>): MutableList<Holder<T>> {
             return registry.listElementIds().map { add(registry, it) }.toList().toMutableList()
-        }
+        }*/
 
     }
 }
