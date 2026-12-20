@@ -8,8 +8,9 @@ import net.minecraft.resources.ResourceLocation
 import org.teamvoided.template.util.getModHolders
 import java.util.concurrent.CompletableFuture
 
-class EnLangProvider(var output: FabricDataOutput, p: CompletableFuture<HolderLookup.Provider>) :
-    FabricLanguageProvider(output, p) {
+class ModEnLangProvider(
+    var output: FabricDataOutput, p: CompletableFuture<HolderLookup.Provider>,
+) : FabricLanguageProvider(output, p) {
 
     override fun generateTranslations(lookup: HolderLookup.Provider, gen: TranslationBuilder) {
         getModHolders(BuiltInRegistries.ITEM).forEach {

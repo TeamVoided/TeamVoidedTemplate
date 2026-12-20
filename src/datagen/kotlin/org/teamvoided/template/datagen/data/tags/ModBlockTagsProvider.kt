@@ -10,7 +10,7 @@ import org.teamvoided.template.data.tags.TemplateBlockTags
 import org.teamvoided.template.init.TemplateBlocks
 import java.util.concurrent.CompletableFuture
 
-class BlockTagsProvider(o: FabricDataOutput, p: CompletableFuture<HolderLookup.Provider>) : BlockTagProvider(o, p) {
+class ModBlockTagsProvider(o: FabricDataOutput, p: CompletableFuture<HolderLookup.Provider>) : BlockTagProvider(o, p) {
 
     override fun addTags(lookup: HolderLookup.Provider) {
         getOrCreateTagBuilder(BlockTags.LOGS)

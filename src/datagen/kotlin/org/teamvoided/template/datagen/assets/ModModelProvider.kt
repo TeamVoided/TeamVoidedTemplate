@@ -10,7 +10,7 @@ import net.minecraft.data.models.model.TexturedModel
 import org.teamvoided.template.init.TemplateBlocks
 import org.teamvoided.template.init.TemplateItems
 
-class ModelProvider(o: FabricDataOutput) : FabricModelProvider(o) {
+class ModModelProvider(o: FabricDataOutput) : FabricModelProvider(o) {
 
     override fun generateBlockStateModels(gen: BlockModelGenerators) {
         gen.createTrivialCube(TemplateBlocks.APPLE_BLOCK)

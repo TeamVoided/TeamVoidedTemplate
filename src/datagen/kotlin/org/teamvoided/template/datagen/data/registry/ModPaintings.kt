@@ -5,7 +5,7 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.world.entity.decoration.PaintingVariant
 import org.teamvoided.template.data.registry.TemplatePaintings
 
-object Paintings : RegistryBootstrapper<PaintingVariant> {
+object ModPaintings : RegistryBootstrapper<PaintingVariant> {
 
     override fun BootstrapContext<PaintingVariant>.init() {
         painting(TemplatePaintings.APPLE_PAINT, 1, 1)

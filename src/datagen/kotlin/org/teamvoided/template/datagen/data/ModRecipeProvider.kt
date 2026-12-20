@@ -10,7 +10,7 @@ import net.minecraft.world.item.Items
 import org.teamvoided.template.init.TemplateItems
 import java.util.concurrent.CompletableFuture
 
-class RecipeProvider(o: FabricDataOutput, p: CompletableFuture<HolderLookup.Provider>) : FabricRecipeProvider(o, p) {
+class ModRecipeProvider(o: FabricDataOutput, p: CompletableFuture<HolderLookup.Provider>) : FabricRecipeProvider(o, p) {
 
     override fun buildRecipes(e: RecipeOutput) {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, TemplateItems.APPLE_2)

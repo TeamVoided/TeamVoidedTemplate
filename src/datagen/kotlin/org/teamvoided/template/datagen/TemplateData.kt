@@ -11,12 +11,12 @@ import net.minecraft.core.RegistrySetBuilder
 import net.minecraft.core.registries.Registries
 import org.teamvoided.template.Template
 import org.teamvoided.template.Template.log
-import org.teamvoided.template.datagen.assets.EnLangProvider
-import org.teamvoided.template.datagen.assets.ModelProvider
-import org.teamvoided.template.datagen.data.RecipeProvider
-import org.teamvoided.template.datagen.data.registry.Paintings
-import org.teamvoided.template.datagen.data.tags.BlockTagsProvider
-import org.teamvoided.template.datagen.data.tags.ItemTagsProvider
+import org.teamvoided.template.datagen.assets.ModEnLangProvider
+import org.teamvoided.template.datagen.assets.ModModelProvider
+import org.teamvoided.template.datagen.data.ModRecipeProvider
+import org.teamvoided.template.datagen.data.registry.ModPaintings
+import org.teamvoided.template.datagen.data.tags.ModBlockTagsProvider
+import org.teamvoided.template.datagen.data.tags.ModItemTagsProvider
 import java.util.concurrent.CompletableFuture
 
 object TemplateData : DataGeneratorEntrypoint {
@@ -28,20 +28,20 @@ object TemplateData : DataGeneratorEntrypoint {
         log.info("Running \"${gen.modContainer.metadata.name}\" Datagen!")
 
         // Assets
-        pack.addProvider(::EnLangProvider)
-        pack.addProvider(::ModelProvider)
+        pack.addProvider(::ModEnLangProvider)
+        pack.addProvider(::ModModelProvider)
         // Data
-        pack.addProvider(::RegistryProvider)
-        val blockTags = pack.addProvider(::BlockTagsProvider)
-        pack.addProvider { o, f -> ItemTagsProvider(o, f, blockTags) }
-        pack.addProvider(::RecipeProvider)
+        pack.addProvider(::ModRegistryProvider)
+        val blockTags = pack.addProvider(::ModBlockTagsProvider)
+        pack.addProvider { o, f -> ModItemTagsProvider(o, f, blockTags) }
+        pack.addProvider(::ModRecipeProvider)
     }
 
     override fun buildRegistry(gen: RegistrySetBuilder) {
-        gen.add(Registries.PAINTING_VARIANT, Paintings::bootstrap)
+        gen.add(Registries.PAINTING_VARIANT, ModPaintings::bootstrap)
     }
 
-    class RegistryProvider(o: FabricDataOutput, p: CompletableFuture<HolderLookup.Provider>) :
+    class ModRegistryProvider(o: FabricDataOutput, p: CompletableFuture<HolderLookup.Provider>) :
         FabricDynamicRegistryProvider(o, p) {
 
         override fun getName(): String = "Registry Gen"

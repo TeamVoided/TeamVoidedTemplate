@@ -12,8 +12,9 @@ import org.teamvoided.template.init.TemplateBlocks
 import org.teamvoided.template.init.TemplateItems
 import java.util.concurrent.CompletableFuture
 
-class ItemTagsProvider(o: FabricDataOutput, p: CompletableFuture<HolderLookup.Provider>, blockTag: BlockTagProvider) :
-    ItemTagProvider(o, p, blockTag) {
+class ModItemTagsProvider(
+    o: FabricDataOutput, p: CompletableFuture<HolderLookup.Provider>, blockTag: BlockTagProvider,
+) : ItemTagProvider(o, p, blockTag) {
 
     override fun addTags(lookup: HolderLookup.Provider) {
         copy(TemplateBlockTags.APPLE_LIKE, TemplateItemTags.APPLE_LIKE)
