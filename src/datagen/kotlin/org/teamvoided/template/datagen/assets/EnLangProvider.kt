@@ -21,8 +21,9 @@ class EnLangProvider(var output: FabricDataOutput, p: CompletableFuture<HolderLo
 
     }
 
-    private fun genLang(id: ResourceLocation): String =
-        id.path.split("_").joinToString(" ") { it.replaceFirstChar(Char::uppercaseChar) }
+    private fun genLang(id: ResourceLocation): String {
+        return id.path.split("_").joinToString(" ") { it.replaceFirstChar(Char::uppercaseChar) }
+    }
 
 
     fun trySafe(fn: () -> Unit) {
