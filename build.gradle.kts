@@ -56,6 +56,7 @@ dependencies {
 
 val username = "vDev"
 val uuid = iridium.fetchUUID(username) // Dev & vDev will always be null
+val runGroup = "runs"
 
 loom {
     splitEnvironmentSourceSets()
@@ -88,7 +89,7 @@ loom {
         }
 
         forEach {
-            it.generateRunConfig = true
+            // it.generateRunConfig = true
             it.preferGradleTask = true
             it.jvmArguments.addAll(
                 // If enabled this you can hotswap basally anything
@@ -99,6 +100,7 @@ loom {
                 // Here is how to find the path: https://docs.fabricmc.net/develop/getting-started/intellij-idea/launching-the-game#1-locate-the-mixin-library-jar
 //                "-javaagent:${System.getProperty("MIXIN_PATH")}"
             )
+            it.task { group = runGroup }
         }
     }
 }
@@ -106,7 +108,6 @@ loom {
 fabricApi {
     configureDataGeneration {
         client = true
-        createRunConfiguration = true
         createSourceSet = true
         addToResources = true
         modId = iridium.modId + "_vdatagen"
@@ -143,6 +144,10 @@ tasks {
             inputs.properties(expandProps)
         }
     }
+
+    named("runDatagen") { group = runGroup }
+    named("runClientRenderDoc") { group = runGroup }
+
 }
 
 publishScript {
