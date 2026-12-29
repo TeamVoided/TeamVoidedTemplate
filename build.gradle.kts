@@ -69,6 +69,10 @@ loom {
         }
     }
 
+    decompilerOptions.named("vineflower") {
+        options.put("mark-corresponding-synthetics", "1") // Adds names to lambdas
+    }
+
     runs {
         named("client") {
             runDirectory = projectDir.resolve("run")
